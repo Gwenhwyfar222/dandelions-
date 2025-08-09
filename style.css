@@ -1,0 +1,72 @@
+body, html {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to top, #a0d8ef, #ffffff);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+.field {
+  position: relative;
+  width: 90vw;
+  height: 70vh;
+}
+
+.message {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  font-weight: bold;
+  color: #222;
+  opacity: 0.3;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.stem {
+  position: absolute;
+  bottom: 0;
+  left: var(--left);
+  width: 6px;
+  height: 180px;
+  background-color: #228B22;
+  border-radius: 3px;
+  transform-origin: bottom center;
+  animation: sway 5s ease-in-out infinite;
+  filter: drop-shadow(1px 2px 1px rgba(0,0,0,0.2));
+  cursor: pointer;
+  z-index: 2;
+}
+
+.flower {
+  position: absolute;
+  bottom: 180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--size);
+  height: var(--size);
+  background: radial-gradient(circle at center, var(--color) 0%, #fff 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--color);
+  filter: drop-shadow(0 0 3px rgba(0,0,0,0.15));
+}
+
+.stem:hover {
+  animation-play-state: paused;
+  transform: rotate(10deg);
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(7deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-6deg); }
+}
